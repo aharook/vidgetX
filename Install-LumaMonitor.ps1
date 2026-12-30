@@ -1,7 +1,7 @@
 param([switch]$DisableStartup)
 
 $ErrorActionPreference = 'Stop'
-$app = Join-Path $PSScriptRoot 'build\LumaMonitor.exe'
+$app = Join-Path $PSScriptRoot 'build-qt\LumaMonitor.exe'
 if (-not (Test-Path -LiteralPath $app)) {
     throw "LumaMonitor.exe not found at $app. Build the app first."
 }
