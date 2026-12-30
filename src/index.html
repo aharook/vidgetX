@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10191c" />
+  <title>Luma Monitor</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="widget" id="widget" title="Натисніть, щоб відкрити деталі">
+    <header class="top"><span class="brand"><i></i>LUMA</span><button class="menu" id="menu-button" aria-label="Меню">•••</button></header>
+    <nav class="popup-menu hidden" id="popup-menu"><button id="autostart">Запуск із Windows: вимкнено</button><button id="minimize">Згорнути до індикатора</button></nav>
+    <section class="quick-stats">
+      <div class="metric" id="cpu-card"><div class="metric-head"><span>ПРОЦЕСОР</span><span>CPU</span></div><b class="metric-value" id="cpu">—<small>%</small></b><div class="track"><i id="cpu-bar"></i></div></div>
+      <div class="metric" id="gpu-card"><div class="metric-head"><span>ВІДЕОПАМʼЯТЬ</span><span>RTX 3060</span></div><b class="metric-value" id="gpu">—</b><div class="track"><i id="gpu-bar"></i></div></div>
+      <div class="metric" id="ram-card"><div class="metric-head"><span>ПАМʼЯТЬ</span><span>RAM</span></div><b class="metric-value"><span id="ram-used">—</span><small> / <span id="ram-total">—</span> GB</small></b><div class="track"><i id="ram-bar"></i></div></div>
+      <div class="metric"><div class="metric-head"><span>ЧАСТОТА КАДРІВ</span><span>GAME</span></div><b class="metric-value fps" id="fps">—<small>FPS</small></b><div class="metric-sub" id="fps-status">Очікування гри</div></div>
+    </section>
+  </main>
+  <button class="mini hidden" id="mini" title="Показати віджет"><i></i>L</button>
+  <section class="details hidden" id="details">
+    <header><div><span class="eyebrow">СИСТЕМА</span><h1>Моніторинг</h1></div><button id="close" aria-label="Закрити">×</button></header>
+    <div class="summary"><article><span>ПРОЦЕСОР</span><b id="detail-cpu">—</b><small>Загальне навантаження</small></article><article><span>ВІДЕОПАМʼЯТЬ NVIDIA</span><b id="detail-gpu">—</b><small>Виділена памʼять адаптера</small></article><article><span>ОПЕРАТИВНА ПАМʼЯТЬ</span><b><span id="detail-ram">—</span> <em>GB</em></b><small>із <span id="detail-total">—</span> GB</small></article><article><span>ЧАСТОТА КАДРІВ</span><b id="detail-fps">—</b><small>Активна гра</small></article></div>
+    <div class="chart-card"><div class="chart-head"><span>Навантаження процесора</span><span class="legend"><i></i> CPU</span></div><svg viewBox="0 0 540 130" preserveAspectRatio="none" aria-label="Графік навантаження процесора"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#67d9c3" stop-opacity=".2"/><stop offset="1" stop-color="#67d9c3" stop-opacity="0"/></linearGradient></defs><path class="area" id="cpu-area"/><path class="line" id="cpu-line"/></svg><div class="times"><span>60 с тому</span><span>30 с</span><span>Зараз</span></div></div>
+    <div class="device"><span class="device-icon">◈</span><div><b>NVIDIA GeForce RTX 3060</b><small>Дискретний адаптер · 12 GB</small></div><span class="badge">АКТИВНА</span></div>
+    <div class="note">FPS надходить через PresentMon для активного вікна · GPU utilization — адаптер NVIDIA</div>
+  </section>
+  <script src="./app.js"></script>
+</body>
+</html>
